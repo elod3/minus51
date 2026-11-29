@@ -58,7 +58,7 @@ Google penalizează peste **2,5 s LCP**, **0,1 CLS** și **200 ms INP**. Prima m
 5. **Fonturile vin de la Google Fonts.** În UE e mai sigur să le găzduiești în temă (fișiere `.woff2` în `assets/`), ca IP-ul vizitatorilor să nu ajungă la Google fără consimțământ. Ambele fonturi au licența OFL, deci se pot găzdui liber.
 6. **Paginile de politici au o verificare anti-bot** („Verifying your connection…”). Merită verificat să nu blocheze Google sau preview-urile de link din WhatsApp și Facebook.
 7. **E-mailul de contact e Gmail.** O adresă pe domeniu (de exemplu `contact@minus51.com`) inspiră mai multă încredere la un magazin.
-8. **Platforma europeană ODR (SOL) a fost închisă în iulie 2025**, așa că în footer am pus doar linkurile ANPC și ANPC SAL.
+8. **Pictograma SAL e cea oficială**, descărcată de pe [anpc.ro/sal](https://anpc.ro/sal) (201 × 50 px, nemodificată) și duce la `reclamatiisal.anpc.ro`. Pe Shopify o urci în `assets/` și o pui în footer. Pictograma SOL nu mai e necesară: platforma europeană SOL a fost închisă pe 20 iulie 2025 (Regulamentul UE 2024/3228).
 9. Politica de confidențialitate e cea generată de Shopify. Pagina din demo e un rezumat clar al ei și trimite la textul complet de pe site-ul tău.
 
 ## De verificat înainte să publici

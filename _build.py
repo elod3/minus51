@@ -114,7 +114,7 @@ FOOT = f"""<footer class="foot" data-foot>
   </div>
   <div class="foot-legal">
     <span>© 2026 MINUS51 · Rupa Isac PFA. Toate prețurile includ transportul.</span>
-    <span class="anpc"><a href="https://anpc.ro/ce-este-sal/" rel="noopener">ANPC · SAL</a><a href="https://anpc.ro" rel="noopener">ANPC</a></span>
+    <a class="anpc" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener"><img src="assets/anpc-sal.png" width="201" height="50" alt="ANPC: soluționarea alternativă a litigiilor (SAL)" loading="lazy"></a>
   </div>
 </footer>
 """

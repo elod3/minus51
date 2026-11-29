@@ -103,10 +103,10 @@ html.menu-lock,html.menu-lock body{overflow:hidden}
 .foot-grid dt{color:#d4d5bf}
 .foot-brand .logo{font-size:30px}
 .foot-brand p{margin-top:14px;max-width:30ch;color:#e2e2d2}
-.foot-legal{margin-top:48px;padding-top:20px;border-top:1px solid rgba(231,230,220,.28);display:flex;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;font:400 12px/1.5 var(--mono);color:#d4d5bf}
-.anpc{display:inline-flex;gap:10px;flex-wrap:wrap}
-.anpc a{border:1px solid rgba(231,230,220,.5);padding:8px 12px;font:500 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;transition:background-color .2s,color .2s}
-.anpc a:hover{background:var(--rubber);color:var(--olive)}
+.foot-legal{align-items:center;margin-top:48px;padding-top:20px;border-top:1px solid rgba(231,230,220,.28);display:flex;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;font:400 12px/1.5 var(--mono);color:#d4d5bf}
+.anpc{display:inline-block;line-height:0;transition:transform .3s var(--ease-out)}
+.anpc:hover{transform:translateY(-2px)}
+.anpc img{width:201px;height:50px}
 
 /* sticky buy bar */
 .bar{position:fixed;left:50%;bottom:18px;z-index:60;transform:translate(-50%,160%);display:flex;align-items:center;gap:18px;
