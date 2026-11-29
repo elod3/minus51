@@ -30,10 +30,10 @@ HEAD = """<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>(function(d){{d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');try{{if(sessionStorage.getItem('m51'))d.classList.add('seen')}}catch(e){{}}}})(document.documentElement)</script>
-<link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="assets/site.css">
 {css}
 </head>
@@ -134,6 +134,12 @@ def build(src):
         inner = m.group(0)[len("<script>"):-len("</script>")]
         js = "<script>addEventListener('DOMContentLoaded', () => {" + inner + "});</script>"
     body = body.replace("{CDN}", CDN).replace("{SHOP}", SHOP)
+    pre = ""
+    m = re.search(r'<img[^>]*fetchpriority="high"[^>]*>', body)
+    if m:
+        g = lambda k: (re.search(k + r'="([^"]*)"', m.group(0)) or [None, ""])[1]
+        pre = f'<link rel="preload" as="image" href="{g("src")}" imagesrcset="{g("srcset")}" imagesizes="{g("sizes")}" fetchpriority="high">'
+    css = pre + "\n" + css
     out = (HEAD.format(title=meta["title"], desc=meta["desc"], css=css, base=BASE, url=BASE + ("" if src.name == "index.html" else src.name)) + nav(meta.get("cur", ""))
            + '<main id="main">' + body.strip() + "\n</main>\n" + FOOT
            + (BAR if meta.get("bar") == "yes" else "") + SCRIPTS + js + "\n</body>\n</html>\n")
