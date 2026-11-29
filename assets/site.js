@@ -16,10 +16,44 @@ window.M51 = (() => {
   });
   const setLabel = (b, txt) => { b.setAttribute('aria-label', txt); b.innerHTML = `<span class="roll" aria-hidden="true"><span>${txt}</span><span>${txt}</span></span>`; };
 
-  /* burger */
-  const nav = $('#nav'), burger = $('#burger');
-  burger && burger.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); burger.textContent = o ? 'Închide' : 'Meniu'; });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) burger.click(); });
+  /* full-screen menu (phones): glides down, the words drift a little so it feels alive */
+  const nav = $('#nav'), burger = $('#burger'), mnav = $('#mnav');
+  let menuOpen = false, drift = [];
+  function openMenu(open) {
+    if (!mnav || open === menuOpen) return; menuOpen = open;
+    burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Închide meniul' : 'Deschide meniul');
+    nav.classList.toggle('menu-open', open); document.documentElement.classList.toggle('menu-lock', open);
+    const words = $$('.mn-t', mnav), rest = $$('.mn-i, .mnav-ft', mnav);
+    if (window.M51 && M51.lenis) open ? M51.lenis.stop() : M51.lenis.start();
+    if (!window.gsap || reduce) { mnav.hidden = !open; mnav.style.clipPath = open ? 'inset(0 0 0% 0)' : ''; if (open) words[0].parentNode.parentNode.focus(); return; }
+    gsap.killTweensOf([mnav, ...words, ...rest]); drift.forEach(t => t.kill()); drift = [];
+    if (open) {
+      mnav.hidden = false;
+      gsap.timeline()
+        .fromTo(mnav, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.75, ease: 'power3.inOut' })
+        .fromTo(words, { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06 }, 0.3)
+        .fromTo(rest, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power4.out', stagger: 0.03 }, 0.45)
+        .add(() => {
+          words.forEach((w, i) => drift.push(gsap.to(w, { x: (i % 2 ? -1 : 1) * gsap.utils.random(6, 12), duration: gsap.utils.random(2.6, 3.8), ease: 'sine.inOut', yoyo: true, repeat: -1 })));
+          words[0].closest('a').focus({ preventScroll: true });
+        });
+    } else {
+      gsap.timeline({ onComplete: () => { mnav.hidden = true; gsap.set(words, { x: 0 }); } })
+        .to(words, { yPercent: -110, duration: 0.4, ease: 'power3.in', stagger: 0.03 })
+        .to(rest, { autoAlpha: 0, duration: 0.25 }, 0)
+        .to(mnav, { clipPath: 'inset(0 0 100% 0)', duration: 0.6, ease: 'power3.inOut' }, 0.2);
+      burger.focus({ preventScroll: true });
+    }
+  }
+  burger && burger.addEventListener('click', () => openMenu(!menuOpen));
+  addEventListener('keydown', e => {
+    if (!menuOpen) return;
+    if (e.key === 'Escape') openMenu(false);
+    if (e.key === 'Tab') { const f = [burger, ...$$('a', mnav)], i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+  });
+  mnav && $$('a', mnav).forEach(a => a.addEventListener('click', () => { if (a.getAttribute('href').startsWith('#')) openMenu(false); }));
+  addEventListener('resize', () => { if (menuOpen && innerWidth > 900) openMenu(false); });
 
   /* size picker + buy bar (works without GSAP) */
   const bar = $('#bar'), barTxt = $('#barTxt'), barBtn = $('#barBtn');
@@ -50,7 +84,6 @@ window.M51 = (() => {
     $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
       const id = a.getAttribute('href'); if (id.length < 2) return;
       const t = $(id); if (!t) return; e.preventDefault(); lenis.scrollTo(t, { offset: -90, duration: 1.3 });
-      if (nav.classList.contains('open')) burger.click();
     }));
   }
 

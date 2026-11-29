@@ -44,14 +44,16 @@ HEAD = """<!doctype html>
 window.M51_ready = new Promise(function (done) {{
   var d = document.documentElement, ld = document.getElementById('ld');
   if (d.classList.contains('seen') || !d.classList.contains('motion')) {{ ld.remove(); return done(); }}
-  var n = document.getElementById('ldn'), b = document.getElementById('ldb'), p = 0, shown = 0, finished = false;
+  var n = document.getElementById('ldn'), b = document.getElementById('ldb'), p = 0, shown = 0, closing = false, gone = false;
   function set(v) {{ p = Math.max(p, v); }}
-  (function tick() {{ shown += (p - shown) * 0.12; var t = Math.round(-51 * shown);
-    n.firstChild.nodeValue = t < 0 ? '\u2212' + (-t) : '0'; b.style.transform = 'scaleX(' + shown + ')';
-    if (!finished) requestAnimationFrame(tick); }})();
-  function end() {{ if (finished) return; set(1); setTimeout(function () {{ finished = true; n.firstChild.nodeValue = '\u221251';
-    b.style.transform = 'scaleX(1)'; ld.classList.add('out'); try {{ sessionStorage.setItem('m51', 1) }} catch (e) {{}}
-    done(); setTimeout(function () {{ ld.remove(); }}, 900); }}, 350); }}
+  function out() {{ gone = true; ld.classList.add('out'); try {{ sessionStorage.setItem('m51', 1) }} catch (e) {{}}
+    done(); setTimeout(function () {{ ld.remove(); }}, 900); }}
+  (function tick() {{ if (gone) return;
+    shown += (p - shown) * (closing ? 0.2 : 0.12); if (closing && 1 - shown < 0.004) shown = 1;
+    var t = Math.round(-51 * shown); n.firstChild.nodeValue = t < 0 ? '\u2212' + (-t) : '0'; b.style.transform = 'scaleX(' + shown + ')';
+    if (closing && shown === 1) {{ setTimeout(out, 450); return; }}   /* land on −51 and hold it */
+    requestAnimationFrame(tick); }})();
+  function end() {{ if (closing) return; closing = true; set(1); }}
   var jobs = 0, total = 2; function one() {{ jobs++; set(jobs / total); if (jobs >= total) end(); }}
   set(0.15);
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(one);
@@ -66,14 +68,20 @@ window.M51_ready = new Promise(function (done) {{
 NAV_LINKS = [("produs.html", "Bunny Boots"), ("produs.html#marimi", "Mărimi"), ("livrare-retur.html", "Livrare și retur"), ("contact.html", "Contact")]
 
 def nav(cur):
+    mitems = [("index.html", "Acasă")] + NAV_LINKS + [("termeni.html", "Termeni")]
+    mlinks = "".join(f'<a href="{h}"{" aria-current=page" if h == cur else ""}><span class="mn-i">0{i+1}</span><span class="mn-m"><span class="mn-t">{t}</span></span></a>' for i, (h, t) in enumerate(mitems))
     links = "".join(f'<a class="ul" href="{h}"{" aria-current=page" if h == cur else ""}>{t}</a>' for h, t in NAV_LINKS)
     return f"""<header class="nav" id="nav">
   <a class="logo" href="index.html" aria-label="MINUS51, prima pagină">minus<b>51°</b></a>
   <nav class="nav-links" aria-label="Principal">{links}</nav>
   <div class="read" aria-hidden="true"><span id="deg">0 °C</span><i id="degbar"></i></div>
   <a class="btn" href="produs.html">Comandă</a>
-  <button class="burger" id="burger" aria-expanded="false" aria-label="Meniu">Meniu</button>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Deschide meniul"><i></i><i></i></button>
 </header>
+<div class="mnav" id="mnav" aria-label="Meniu" role="dialog" aria-modal="true" hidden>
+  <nav class="mnav-links">{mlinks}</nav>
+  <div class="mnav-ft"><a class="btn light" href="produs.html">Comandă · 499 lei</a><p>Transport inclus · retur 14 zile<br><a class="ul" href="mailto:rupaisac8@gmail.com">rupaisac8@gmail.com</a></p></div>
+</div>
 """
 
 FOOT = f"""<footer class="foot" data-foot>
