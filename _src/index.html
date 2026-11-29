@@ -1,0 +1,269 @@
+@title: MINUS51 · Bunny Boots originali, nepurtați
+@desc: Bunny Boots originali din stocul armatei SUA, nepurtați. Extreme Cold Weather Type II, −51 °C. Transport inclus, livrare din România.
+@cur: index.html
+@bar: yes
+<style>
+.hero{position:relative;height:100svh;overflow:hidden}
+.hero-img{position:absolute;inset:0 0 0 50%;clip-path:inset(22% 18% 18% 18%)}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero-num{position:absolute;left:calc(var(--g) - .03em);top:13vh;z-index:2;font-size:clamp(150px,26vw,440px);color:var(--rubber);pointer-events:none}
+.hero-copy{position:absolute;left:var(--g);bottom:6vh;z-index:2;max-width:min(560px,44vw)}
+.hero-copy h1{font:800 clamp(30px,3.4vw,52px)/1 var(--disp);font-stretch:80%;letter-spacing:-.02em}
+.hero-copy p{margin-top:16px;color:var(--ink-2);max-width:44ch}
+.buy{display:flex;align-items:center;gap:22px;margin-top:26px;flex-wrap:wrap}
+.price{font:500 26px/1 var(--mono)}
+.price small{display:block;font-size:11px;color:var(--mute);margin-top:6px;letter-spacing:.04em}
+
+.band{background:var(--olive);color:var(--rubber);overflow:hidden;padding:28px 0}
+.mq{display:flex;width:max-content;font:800 clamp(42px,6vw,96px)/1 var(--disp);font-stretch:62%;text-transform:uppercase;white-space:nowrap}
+.mq span{padding-right:.6em}
+.mq em{font-style:normal;color:var(--ink);opacity:.45;padding-right:.6em}
+
+.proof{position:relative}
+.h-wrap{overflow:hidden}
+.h-track{display:flex;gap:2vw;padding:16vh var(--g) 12vh;width:max-content}
+.p-intro{width:min(34vw,520px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:4vh}
+.p-intro p{margin-top:22px;max-width:36ch;color:var(--ink-2)}
+.p-card{width:min(38vw,580px);display:flex;flex-direction:column}
+.p-card.wide{width:min(56vw,860px)}
+.p-card figure{position:relative;flex:1;min-height:56vh;overflow:hidden;background:var(--rubber-2)}
+.p-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.p-card .n{position:absolute;left:0;top:0;font:900 clamp(40px,4vw,64px)/1 var(--disp);font-stretch:62%;background:var(--rubber);padding:6px 12px 4px 0}
+.p-card h3{margin-top:18px;font:700 22px/1.15 var(--disp);font-stretch:85%}
+.p-card p{margin-top:4px;color:var(--ink-2);font-size:16px}
+.h-prog{position:absolute;left:var(--g);right:var(--g);bottom:5vh;height:1px;background:rgba(27,28,20,.18)}
+.h-prog i{display:block;height:100%;width:0;background:var(--ink)}
+
+.quote{background:var(--ink);color:var(--rubber);padding:20vh var(--g) 18vh}
+.quote .lbl{color:var(--mute-dk);margin-bottom:28px}
+.quote blockquote{font:700 clamp(30px,4.2vw,68px)/1.08 var(--disp);font-stretch:75%;letter-spacing:-.015em;max-width:22ch}
+.quote .ro{margin-top:40px;color:#b8b9ab;font-size:19px}
+
+.layers{min-height:100svh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:6vw;padding:14vh var(--g)}
+.layers ol{list-style:none;padding:0;margin-top:28px}
+.layers li{display:grid;grid-template-columns:56px 1fr;padding:18px 0;border-top:1px solid rgba(27,28,20,.2)}
+.layers li:last-child{border-bottom:1px solid rgba(27,28,20,.2)}
+.layers li i{font:500 13px var(--mono);font-style:normal;padding-top:3px}
+.layers li b{display:block;font:700 20px/1.2 var(--disp);font-stretch:85%}
+.layers li span{color:var(--ink-2);font-size:16px}
+.wall{display:flex;height:min(70vh,620px);justify-content:center;position:relative}
+.wall div{position:relative}
+.wall .l1,.wall .l3{background:#cfcdbf;border:1px solid #b9b7a8}
+.wall .l1{width:14%}.wall .l3{width:9%}
+.wall .l2{width:40%;background:var(--olive);background-image:repeating-linear-gradient(170deg,transparent 0 22px,rgba(27,28,20,.18) 22px 24px)}
+.wall .l4{width:12%;background:var(--ink-2)}
+.wall .tag{position:absolute;top:-28px;left:50%;transform:translateX(-50%);font:500 12px var(--mono)}
+.wall .side{position:absolute;bottom:-32px;font:500 12px var(--mono);color:var(--mute)}
+
+.spec{background:var(--tag);min-height:100svh;display:grid;grid-template-columns:1fr 1fr}
+.spec-img{position:relative;overflow:hidden;background:var(--olive)}
+.spec-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.spec-body{padding:14vh var(--g) 10vh;display:flex;flex-direction:column;justify-content:center}
+.spec-body > p{margin:18px 0 36px;color:var(--ink-2)}
+.spec table{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}
+.spec th,.spec td{text-align:left;padding:15px 0;border-bottom:1px dashed #b6b4a6;vertical-align:top}
+.spec th{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--mute);width:36%;padding:18px 16px 0 0}
+.spec td{font:500 16px var(--mono)}
+
+.sizes{background:var(--ink);color:var(--rubber);min-height:100svh;display:flex;flex-direction:column}
+.sizes-hd{padding:16vh var(--g) 5vh;display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.sizes-hd p{max-width:40ch;color:#b8b9ab}
+.pick{flex:1;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line-dk)}
+.sz{all:unset;cursor:pointer;position:relative;padding:5vh var(--g) 6vh;display:flex;flex-direction:column;justify-content:space-between;gap:40px;transition:background-color .35s var(--ease-ui)}
+.sz + .sz{border-left:1px solid var(--line-dk)}
+.sz:hover{background:var(--ink-2)}
+.sz[aria-pressed=true]{background:var(--olive)}
+.sz:focus-visible{outline:2px solid var(--rubber);outline-offset:-6px}
+.sz .deg{font-size:clamp(110px,15vw,260px);color:var(--ink);-webkit-text-stroke-color:var(--rubber);transition:color .35s var(--ease-ui)}
+.sz .deg small{font-size:.32em;margin-left:.06em;letter-spacing:0}
+.sz:hover .deg{color:var(--ink-2)}
+.sz[aria-pressed=true] .deg{color:var(--rubber);-webkit-text-stroke-color:var(--ink)}
+.sz dl{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;font:500 14px var(--mono)}
+.sz dt{color:var(--mute-dk);text-transform:uppercase;font-size:12px;padding-top:2px}
+.sz[aria-pressed=true] dt{color:#d7d8c6}
+.sz .tick{position:absolute;right:var(--g);top:5vh;font:500 12px var(--mono);text-transform:uppercase;opacity:0;transition:opacity .2s}
+.sz[aria-pressed=true] .tick{opacity:1}
+.sizes-ft{padding:22px var(--g);border-top:1px solid var(--line-dk);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.sizes-ft p{color:#b8b9ab;font-size:15px}
+
+.faq{padding:16vh var(--g);display:grid;grid-template-columns:1fr 1.4fr;gap:6vw}
+details{border-top:1px solid rgba(27,28,20,.25)}
+details:last-child{border-bottom:1px solid rgba(27,28,20,.25)}
+summary{list-style:none;cursor:pointer;padding:22px 0;font:700 20px/1.25 var(--disp);font-stretch:85%;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 20px var(--mono);transition:transform .3s var(--ease-ui)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--ink-2);padding:0 0 24px;max-width:60ch}
+
+@media (max-width:900px){
+  .hero-img{inset:44% 0 0 0;clip-path:inset(16% 16px 26% 16px)}
+  .hero-num{top:11vh;font-size:clamp(130px,42vw,300px)}
+  .hero-copy{max-width:none;right:16px;top:calc(11vh + 34vw);bottom:auto}
+  .hero-copy p{display:none}
+  .buy{margin-top:18px}
+  .h-track{flex-direction:column;width:auto;padding:12vh 16px;gap:44px}
+  .p-intro,.p-card,.p-card.wide{width:auto}
+  .p-card figure{min-height:0;aspect-ratio:4/5;flex:none}
+  .p-card.wide figure{aspect-ratio:1}
+  .h-prog{display:none}
+  .layers{grid-template-columns:1fr;gap:36px;align-content:start;padding:12vh 16px}
+  .wall{height:26vh;order:-1;margin-top:24px}
+  .layers li{padding:12px 0}
+  .spec{grid-template-columns:1fr}
+  .spec-img{aspect-ratio:4/3}
+  .spec-body{padding:9vh 16px}
+  .pick{grid-template-columns:1fr}
+  .sz + .sz{border-left:0;border-top:1px solid var(--line-dk)}
+  .sz{padding:5vh 16px;gap:22px}
+  .faq{grid-template-columns:1fr;padding:12vh 16px}
+}
+@media (prefers-reduced-motion:reduce){ .hero-img{clip-path:inset(0)} .hero-num{color:var(--olive)} }
+</style>
+
+<section class="hero" id="hero" aria-label="Bunny Boots">
+  <figure class="hero-img" id="heroImg"><img src="{CDN}bunny-boots-pair-outdoor.jpg?width=1000" srcset="{CDN}bunny-boots-pair-outdoor.jpg?width=700 700w, {CDN}bunny-boots-pair-outdoor.jpg?width=1000 1000w, {CDN}bunny-boots-pair-outdoor.jpg?width=1400 1400w" sizes="(max-width:900px) 100vw, 50vw" width="1000" height="1333" alt="Perechea de Bunny Boots albi, cu eticheta armatei" fetchpriority="high"></figure>
+  <div class="deg hero-num" aria-hidden="true"><span id="num">−51</span><sup>°C</sup></div>
+  <div class="hero-copy" id="heroCopy">
+    <h1 data-r data-d=".2">Bunny Boots originali. Nepurtați.</h1>
+    <p data-r data-d=".35">Bocancul armatei americane pentru ger extrem. Izolația stă închisă în cauciuc și nu se udă niciodată.</p>
+    <div class="buy" data-r data-d=".5">
+      <div class="price">499 lei<small>TRANSPORT INCLUS</small></div>
+      <a class="btn" href="produs.html">Vezi perechea</a>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-label="Unde se poartă">
+  <div class="mq" id="mq">
+    <span>Pescuit la copcă</span><em>/</em><span>Vânătoare la pândă</span><em>/</em><span>Snowmobil</span><em>/</em><span>Lucru afară, iarna</span><em>/</em>
+    <span aria-hidden="true">Pescuit la copcă</span><em aria-hidden="true">/</em><span aria-hidden="true">Vânătoare la pândă</span><em aria-hidden="true">/</em><span aria-hidden="true">Snowmobil</span><em aria-hidden="true">/</em><span aria-hidden="true">Lucru afară, iarna</span><em aria-hidden="true">/</em>
+  </div>
+</div>
+
+<section class="proof" id="dovada">
+  <div class="h-wrap"><div class="h-track" id="track">
+    <div class="p-intro">
+      <span class="lbl" data-r>Dovada</span>
+      <h2 class="h-xl" style="margin-top:14px" data-r>Ce verifici când îi scoți din cutie</h2>
+      <p data-r>Patru semne că e marfă militară, nu replică.</p>
+    </div>
+    <article class="p-card"><figure><img src="{CDN}bunny-boots-stamp.jpg?width=1100" alt="Ștampila din interior: NSN, mărimea, data fabricației" loading="lazy"><span class="n">01</span></figure><h3>Ștampila din interior</h3><p>Codul NATO, mărimea și data fabricației.</p></article>
+    <article class="p-card"><figure><img src="{CDN}bunny-boots-valve.jpg?width=1100" alt="Supapa de aer: Keep closed unless airborne" loading="lazy"><span class="n">02</span></figure><h3>Supapa de aer</h3><p>Se deschide doar în avion.</p></article>
+    <article class="p-card"><figure><img src="{CDN}IMG_8319.jpg?width=1100" style="object-position:50% 0" alt="Eticheta AirBoss 11N" loading="lazy"><span class="n">03</span></figure><h3>Eticheta AirBoss</h3><p>Fabricantul armatei americane.</p></article>
+    <article class="p-card wide"><figure><img src="{CDN}bunny-boots-tag.jpg?width=1500" style="object-position:50% 30%" alt="Eticheta de instrucțiuni a armatei" loading="lazy"><span class="n">04</span></figure><h3>Eticheta de instrucțiuni</h3><p>Pe fiecare pereche.</p></article>
+  </div></div>
+  <div class="h-prog" aria-hidden="true"><i id="hprog"></i></div>
+</section>
+
+<section class="quote" data-dark aria-label="Eticheta armatei">
+  <p class="lbl" data-r>Instruction tag · textul original</p>
+  <blockquote id="quote">“Marching, running, or heavy work for long periods will cause the feet to sweat. However, this moisture cannot damage the insulation.”</blockquote>
+  <p class="ro" data-r>Picioarele transpiră la efort. Izolația rămâne uscată.</p>
+</section>
+
+<section class="layers" id="cald">
+  <div>
+    <span class="lbl" data-r>Cum țin de cald</span>
+    <h2 class="h-xl" style="margin-top:14px" data-r>Patru straturi</h2>
+    <ol id="lyr">
+      <li><i>01</i><div><b>Cauciuc turnat, fără cusături</b><span>Apa rămâne afară.</span></div></li>
+      <li><i>02</i><div><b>Lână și pâslă, groase</b><span>Căldura.</span></div></li>
+      <li><i>03</i><div><b>Al doilea strat de cauciuc</b><span>Transpirația rămâne înăuntru.</span></div></li>
+      <li><i>04</i><div><b>Șoseta ta</b><span>Lână, schimbată seara.</span></div></li>
+    </ol>
+  </div>
+  <div class="wall" id="wall" role="img" aria-label="Secțiune prin peretele bocancului, din afară spre picior: cauciuc, lână și pâslă, cauciuc, șosetă">
+    <div class="l1"><span class="tag">01</span></div><div class="l2"><span class="tag">02</span></div><div class="l3"><span class="tag">03</span></div><div class="l4"><span class="tag">04</span></div>
+    <span class="side" style="left:0">← afară, −51 °C</span><span class="side" style="right:0">picior, +36 °C →</span>
+  </div>
+</section>
+
+<section class="spec" id="fisa">
+  <div class="spec-img"><img src="{CDN}IMG_8320.jpg?width=1400" alt="Perechea, cu eticheta originală" loading="lazy"></div>
+  <div class="spec-body">
+    <span class="lbl" data-r>Marfă originală</span>
+    <h2 class="h-xl" style="margin-top:14px" data-r>Fișă tehnică</h2>
+    <p data-r>Stoc nou din depozit militar.</p>
+    <table><tbody data-r="kids">
+      <tr><th>Produs</th><td>Boots, Extreme Cold Weather, Type II (albi)</td></tr>
+      <tr><th>Producător</th><td>AirBoss, pentru armata SUA</td></tr>
+      <tr><th>Stare</th><td>Noi, nepurtați</td></tr>
+      <tr><th>Temperatură</th><td>−51 °C / −60 °F</td></tr>
+      <tr><th>Mărimi</th><td>US 11 Narrow · US 13 Wide</td></tr>
+      <tr><th>Marcaj</th><td>NSN și data fabricației în interior</td></tr>
+      <tr><th>Livrare din</th><td>România</td></tr>
+      <tr><th>Retur</th><td>14 zile, nepurtați</td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section class="sizes on-ink" id="marimi" data-dark>
+  <div class="sizes-hd">
+    <div><span class="lbl" style="color:var(--mute-dk)" data-r>Mărimi</span><h2 class="h-xl" style="margin-top:14px" data-r>Alege perechea</h2></div>
+    <p data-r>Vin cu un număr mai mari, pentru șosete groase.</p>
+  </div>
+  <div class="pick" role="group" aria-label="Mărime">
+    <button class="sz" aria-pressed="false" data-size="US 11N" data-variant="54819033874760"><span class="tick">Ales</span><span class="deg">11<small>N</small></span>
+      <dl><dt>Lățime</dt><dd>Îngust</dd><dt>EU</dt><dd>45–46</dd><dt>Talpă</dt><dd>28,5–29,5 cm</dd></dl></button>
+    <button class="sz" aria-pressed="false" data-size="US 13W" data-variant="54819033940296"><span class="tick">Ales</span><span class="deg">13<small>W</small></span>
+      <dl><dt>Lățime</dt><dd>Lat</dd><dt>EU</dt><dd>47–48</dd><dt>Talpă</dt><dd>30–31 cm</dd></dl></button>
+  </div>
+  <div class="sizes-ft">
+    <p>Nu ești sigur? <a class="ul" href="contact.html">Trimite-ne lungimea tălpii</a>.</p>
+    <a class="btn light" href="#" aria-disabled="true" data-buy="Comandă {s} · 499 lei">Alege o mărime</a>
+  </div>
+</section>
+
+<section class="faq" id="intrebari">
+  <h2 class="h-xl" data-r>Întrebări</h2>
+  <div data-r="kids">
+    <details><summary>Sunt chiar noi?</summary><p>Da. Fabricați pentru armată și ținuți în depozit, nepurtați. Pot avea urme ușoare de depozitare.</p></details>
+    <details><summary>Ce șosete port?</summary><p>Lână, medii sau groase. Seara le schimbi cu unele uscate.</p></details>
+    <details><summary>Cât durează livrarea?</summary><p>2–4 zile lucrătoare în România, 4–8 în UE. Transportul e inclus.</p></details>
+    <details><summary>Pot să îi returnez?</summary><p>Da, în 14 zile, nepurtați.</p></details>
+  </div>
+</section>
+
+<script>
+(() => {
+  const { reduce, fmt } = M51; if (!window.gsap) return;
+  const num = document.getElementById('num');
+  const mm = gsap.matchMedia();
+  mm.add({ desktop: '(min-width: 901px) and (prefers-reduced-motion: no-preference)', mobile: '(max-width: 900px) and (prefers-reduced-motion: no-preference)' }, ctx => {
+    const { desktop, mobile } = ctx.conditions;
+    /* signature: the number drops 0 → −51 and fills with olive, the real photo opens */
+    const t = { v: 0 }; num.textContent = '0';
+    gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: mobile ? '+=90%' : '+=140%', scrub: 1, pin: true } })
+      .to(t, { v: -51, ease: 'none', duration: 1, onUpdate: () => num.textContent = fmt(t.v) }, 0)
+      .to('.hero-num', { color: '#6b6e43', ease: 'none', duration: 1 }, 0)
+      .to('#heroImg', { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.inOut', duration: 1 }, 0)
+      .to('#heroImg img', { scale: 1.06, ease: 'none', duration: 1 }, 0)
+      .to('#heroCopy h1, #heroCopy p', { autoAlpha: 0, y: -30, duration: 0.3, ease: 'power2.in' }, 0.3);
+
+    const mq = document.getElementById('mq');
+    const loop = gsap.to(mq, { xPercent: -50, ease: 'none', duration: 26, repeat: -1 });
+    const skew = gsap.quickTo(mq, 'skewX', { duration: 0.4, ease: 'power3' });
+    ScrollTrigger.create({ trigger: '.band', start: 'top bottom', end: 'bottom top', onUpdate: s => {
+      const v = s.getVelocity(); skew(gsap.utils.clamp(-6, 6, v / -300)); loop.timeScale(1 + Math.min(3, Math.abs(v) / 800)); } });
+
+    if (desktop) {
+      const track = document.getElementById('track'), dist = () => track.scrollWidth - innerWidth;
+      gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#dovada', pin: true, scrub: 1, end: () => '+=' + dist(), invalidateOnRefresh: true,
+        onUpdate: s => document.getElementById('hprog').style.width = (s.progress * 100) + '%' } });
+    }
+
+    const q = SplitText.create('#quote', { type: 'words' });
+    gsap.fromTo(q.words, { opacity: 0.18 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '#quote', start: 'top 75%', end: 'bottom 40%', scrub: true } });
+
+    const items = gsap.utils.toArray('#lyr li'), layers = gsap.utils.toArray('#wall > div');
+    gsap.set(items, { opacity: 0.3 });
+    const lt = gsap.timeline({ scrollTrigger: { trigger: '#cald', start: 'top top', end: '+=160%', scrub: 1, pin: true } });
+    layers.forEach((l, i) => lt.from(l, { xPercent: -60, autoAlpha: 0, duration: 1, ease: 'power3.out' }, i).to(items[i], { opacity: 1, duration: 0.4 }, i).to(items.slice(0, i), { opacity: 0.45, duration: 0.4 }, i));
+    lt.to(items, { opacity: 1, duration: 0.5 }, layers.length);
+
+    gsap.fromTo('.spec-img img', { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.spec', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.from('.sz .deg', { yPercent: 40, autoAlpha: 0, duration: 1.1, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: '.pick', start: 'top 80%' } });
+    return () => q.revert();
+  });
+})();
+</script>
