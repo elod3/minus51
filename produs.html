@@ -252,6 +252,6 @@ window.M51_ready = new Promise(function (done) {
 (() => { if (!window.gsap || M51.reduce) return;
   gsap.utils.toArray('#gal figure').forEach(f => gsap.fromTo(f, { clipPath: 'inset(12% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: f, start: 'top 92%', once: true } }));
 })();
-<});</script>
+});</script>
 </body>
 </html>

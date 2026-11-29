@@ -131,7 +131,7 @@ def build(src):
     m = re.search(r"<script>.*?</script>\s*$", body, re.S)
     if m:
         body = body.replace(m.group(0), "")
-        inner = m.group(0)[len("<script>"):-len("</script>")]
+        inner = m.group(0).strip()[len("<script>"):-len("</script>")]
         js = "<script>addEventListener('DOMContentLoaded', () => {" + inner + "});</script>"
     body = body.replace("{CDN}", CDN).replace("{SHOP}", SHOP)
     pre = ""
